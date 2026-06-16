@@ -142,12 +142,12 @@ export const MusicPlayer: React.FC = () => {
       <button 
         onClick={togglePlayback} 
         className={`music-toggle-btn ${isPlaying ? 'is-playing' : ''}`}
-        aria-label="Toggle ambient background music"
-        title="Play romantic music box ambient music"
+        aria-label="オルゴール音楽のミュート切り替え"
+        title="オルゴールBGMを再生する"
       >
         {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
         <Music size={12} className="spinning-music-icon" />
-        <span className="btn-text">{isPlaying ? "Mute Music" : "Play Music Box"}</span>
+        <span className="btn-text">{isPlaying ? "ミュート" : "オルゴール再生"}</span>
       </button>
 
       {isPlaying && (

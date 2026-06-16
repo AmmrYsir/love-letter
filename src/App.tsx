@@ -6,21 +6,21 @@ import { Edit2, X, RotateCcw } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const PRESET_PARAGRAPHS = [
-	"Every single day I spend with you, I find myself falling for you just a little bit more. Your smile lights up my world in ways I never knew were possible, and your laughter is my absolute favorite sound.",
-	"You are my confidant, my greatest joy, and my safest harbor. Thank you for being the wonderful person that you are, and for filling my life with so much happiness, warmth, and magic.",
-	"I wanted to write you this little letter to remind you of how much you truly mean to me, and to ask you a very special question..."
+	"あなたと一緒に過ごす毎日、気づけば少しずつ、もっと深くあなたのことを好きになっています。あなたの笑顔は私の世界を明るく照らし、あなたの笑い声は私の一番大好きな音です。",
+	"あなたは私の信頼できる相談相手であり、最大の喜びであり、最も心安らぐ居場所です。いつも素敵なあなたでいてくれて、そして私の人生をたくさんの幸せと温もり、そして魔法で満たしてくれてありがとう。",
+	"あなたが私にとってどれほど大切な存在かを伝えたくて、この小さな手紙を書きました。そして、特別な質問をさせてください…"
 ];
 
 const DODGE_MESSAGES = [
-	"No",
-	"Are you sure? 🥺",
-	"Think again! 💖",
-	"Please? 🌹",
-	"No way!",
-	"Try clicking this! 😜",
-	"Error: Option locked 🔒",
-	"Nice try! ✨",
-	"Choose YES! 💕"
+	"いいえ",
+	"本当に？ 🥺",
+	"もう一度考えて！ 💖",
+	"おねがい！ 🌹",
+	"ダメだよ！ 🙅‍♀️",
+	"こっちを押してみて！ 😜",
+	"エラー：選択不可 🔒",
+	"お見事！ ✨",
+	"『はい』を選んでね！ 💕"
 ];
 
 export default function App() {
@@ -33,8 +33,8 @@ export default function App() {
 	const [activeParagraphs, setActiveParagraphs] = useState<number[]>([]);
 
 	// Customization States
-	const [sender, setSender] = useState('Your Admirer');
-	const [recipient, setRecipient] = useState('My Beloved');
+	const [sender, setSender] = useState('あなたの憧れの人');
+	const [recipient, setRecipient] = useState('私の愛する人');
 	const [paragraphs, setParagraphs] = useState<string[]>(PRESET_PARAGRAPHS);
 	const [isEditing, setIsEditing] = useState(false);
 
@@ -81,11 +81,13 @@ export default function App() {
 		const nextDodge = dodgeCount + 1;
 		setDodgeCount(nextDodge);
 
-		// Calculate a random coordinate on the screen
-		// Keep padding so the button doesn't fly off the screen
-		const padding = 80;
-		const maxX = window.innerWidth - 180;
-		const maxY = window.innerHeight - 80;
+		// Dynamic bounding coordinates for mobile screens
+		const buttonWidth = noBtnRef.current?.offsetWidth || 120;
+		const buttonHeight = noBtnRef.current?.offsetHeight || 40;
+		const padding = 20;
+
+		const maxX = window.innerWidth - buttonWidth - padding;
+		const maxY = window.innerHeight - buttonHeight - padding;
 
 		const randomX = Math.max(padding, Math.random() * maxX);
 		const randomY = Math.max(padding, Math.random() * maxY);
@@ -189,8 +191,8 @@ export default function App() {
 						<button
 							className="close-overlay-btn"
 							onClick={() => setShowLetterScreen(false)}
-							aria-label="Close letter"
-							title="Close Letter"
+							aria-label="手紙を閉じる"
+							title="手紙を閉じる"
 						>
 							<X size={20} />
 						</button>
@@ -200,8 +202,8 @@ export default function App() {
 							<button
 								className="customization-toggle"
 								onClick={handleOpenCustomizer}
-								aria-label="Edit letter contents"
-								title="Customize Letter text"
+								aria-label="手紙の内容を編集"
+								title="手紙を編集"
 							>
 								<Edit2 size={16} />
 							</button>
@@ -211,10 +213,10 @@ export default function App() {
 							{isEditing ? (
 								/* EDITING VIEW */
 								<div className="letter-editor-container">
-									<h3 className="editor-title">Customize Your Love Letter</h3>
+									<h3 className="editor-title">ラブレターの編集</h3>
 
 									<div className="editor-group">
-										<label htmlFor="edit-recipient">To (Recipient Name):</label>
+										<label htmlFor="edit-recipient">宛名（相手の名前）:</label>
 										<input
 											id="edit-recipient"
 											type="text"
@@ -225,7 +227,7 @@ export default function App() {
 									</div>
 
 									<div className="editor-group">
-										<label htmlFor="edit-sender">From (Sender Name):</label>
+										<label htmlFor="edit-sender">差出人（あなたの名前）:</label>
 										<input
 											id="edit-sender"
 											type="text"
@@ -236,7 +238,7 @@ export default function App() {
 									</div>
 
 									<div className="editor-group">
-										<label htmlFor="edit-content">Letter Content (Use double blank lines to separate paragraphs):</label>
+										<label htmlFor="edit-content">手紙の本文（空行で段落を分けることができます）:</label>
 										<textarea
 											id="edit-content"
 											className="editor-textarea"
@@ -247,10 +249,10 @@ export default function App() {
 
 									<div className="editor-actions">
 										<button className="editor-btn cancel" onClick={() => setIsEditing(false)}>
-											Cancel
+											キャンセル
 										</button>
 										<button className="editor-btn save" onClick={handleSaveCustomization}>
-											Save Changes
+											変更を保存
 										</button>
 									</div>
 								</div>
@@ -258,12 +260,12 @@ export default function App() {
 								/* READING VIEW */
 								<>
 									<header className="letter-header">
-										<h2 className="letter-salutation">Dearest {recipient},</h2>
+										<h2 className="letter-salutation">親愛なる {recipient} へ</h2>
 										<div className="letter-date">
-											{new Date().toLocaleDateString('en-US', {
+											{new Date().toLocaleDateString('ja-JP', {
+												year: 'numeric',
 												month: 'long',
 												day: 'numeric',
-												year: 'numeric',
 											})}
 										</div>
 									</header>
@@ -280,16 +282,16 @@ export default function App() {
 									</main>
 
 									<footer className={`letter-valediction ${activeParagraphs.includes(paragraphs.length) ? 'animate-in' : ''}`}>
-										<div className="valediction-closing">Yours always,</div>
+										<div className="valediction-closing">愛を込めて、</div>
 										<div className="valediction-signature">{sender}</div>
 									</footer>
 
 									{/* PROPOSAL QUESTION BLOCK */}
 									<section className={`love-proposal-container ${activeParagraphs.includes(paragraphs.length) ? 'animate-in' : ''}`}>
-										<h3 className="proposal-title">Will you be my Valentine? 💖</h3>
+										<h3 className="proposal-title">私のバレンタインになってくれますか？ 💖</h3>
 										<div className="proposal-buttons">
 											<button className="yes-btn" onClick={handleAcceptProposal}>
-												YES! 🥰
+												はい！ 🥰
 											</button>
 											<button
 												ref={noBtnRef}
@@ -321,9 +323,9 @@ export default function App() {
 			{acceptedProposal && (
 				<main className="celebration-layout">
 					<div className="celebration-header">
-						<h1 className="celebration-title">I knew you'd say Yes! 💖</h1>
+						<h1 className="celebration-title">『はい』って言ってくれると信じてた！ 💖</h1>
 						<p className="celebration-subtitle">
-							You've made me the happiest person in the universe. Here are some of our special dreams...
+							宇宙で一番幸せな瞬間です。私たちの素敵な思い出とこれからの夢をここに…
 						</p>
 					</div>
 
@@ -347,7 +349,7 @@ export default function App() {
 									</svg>
 								</div>
 							</div>
-							<div className="polaroid-caption">Under the Stars 🌟</div>
+							<div className="polaroid-caption">星空の下で 🌟</div>
 						</div>
 
 						{/* Polaroid 2 */}
@@ -370,7 +372,7 @@ export default function App() {
 									</svg>
 								</div>
 							</div>
-							<div className="polaroid-caption">Infinite Love ♾️</div>
+							<div className="polaroid-caption">永遠の愛 ♾️</div>
 						</div>
 
 						{/* Polaroid 3 */}
@@ -395,7 +397,7 @@ export default function App() {
 									</svg>
 								</div>
 							</div>
-							<div className="polaroid-caption">Sweet Moments ☕</div>
+							<div className="polaroid-caption">甘いひととき ☕</div>
 						</div>
 
 						{/* Polaroid 4 */}
@@ -420,14 +422,14 @@ export default function App() {
 									</svg>
 								</div>
 							</div>
-							<div className="polaroid-caption">Our Journey 🚗</div>
+							<div className="polaroid-caption">二人の旅路 🚗</div>
 						</div>
 					</div>
 
 					{/* Reset / Restart letter button */}
 					<button className="reset-love-btn" onClick={handleReset}>
 						<RotateCcw size={14} style={{ marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }} />
-						Read Letter Again
+						手紙をもう一度読む
 					</button>
 				</main>
 			)}

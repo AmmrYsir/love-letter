@@ -39,24 +39,24 @@ export const Envelope: React.FC<EnvelopeProps> = ({
             <button
               className="wax-seal"
               onClick={onOpen}
-              aria-label="Break the seal and open the letter"
-              title="Click to break the seal"
+              aria-label="封蝋を壊して手紙を開く"
+              title="クリックして封を開ける"
             >
               <div className="wax-seal-outer">
                 <div className="wax-seal-inner">
                   <Heart className="seal-heart-icon" fill="currentColor" />
                 </div>
               </div>
-              <span className="seal-tooltip">Click to Open</span>
+              <span className="seal-tooltip">開く 💖</span>
             </button>
           )}
 
           {/* Envelope Address Labels */}
           {!isOpen && (
             <div className="envelope-labels">
-              <div className="envelope-recipient">For: {recipient || 'My Beloved'}</div>
+              <div className="envelope-recipient">To: {recipient || '私の愛する人'}</div>
               <div className="envelope-postmark">
-                <span>SEALED WITH LOVE</span>
+                <span>愛を込めて</span>
                 <div className="postmark-stamps">
                   <span className="stamp">💋</span>
                   <span className="stamp">💌</span>
@@ -69,8 +69,8 @@ export const Envelope: React.FC<EnvelopeProps> = ({
       </div>
       {!isOpen && (
         <div className="envelope-hint">
-          <p>You have received a secret letter...</p>
-          <span className="hint-click-prompt">Tap the wax seal to break it open 💖</span>
+          <p>あなた宛てに特別な手紙が届いています…</p>
+          <span className="hint-click-prompt">封蝋（ハートの封）をタップして開いてね 💖</span>
         </div>
       )}
     </div>
