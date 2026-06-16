@@ -6,9 +6,9 @@ import { Edit2, X, RotateCcw } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const PRESET_PARAGRAPHS = [
-	"あなたと一緒に過ごす毎日、気づけば少しずつ、もっと深くあなたのことを好きになっています。あなたの笑顔は私の世界を明るく照らし、あなたの笑い声は私の一番大好きな音です。",
-	"あなたは私の信頼できる相談相手であり、最大の喜びであり、最も心安らぐ居場所です。いつも素敵なあなたでいてくれて、そして私の人生をたくさんの幸せと温もり、そして魔法で満たしてくれてありがとう。",
-	"あなたが私にとってどれほど大切な存在かを伝えたくて、この小さな手紙を書きました。そして、特別な質問をさせてください…"
+	"ああ、私の愛しい花よ、君がいてくれて本当に感謝している。こんなにも愛せる女性に出会えるなんて、夢にも思わなかった。",
+	"多くの女性を知っているけれど、私の心をときめかせるのはあなただけ。毎朝毎晩、あなたの存在を待ち望んでいる。おはようとおやすみは、私にとって日々の欠かせないものだ。",
+	"既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚 既婚",
 ];
 
 const DODGE_MESSAGES = [
@@ -33,8 +33,8 @@ export default function App() {
 	const [activeParagraphs, setActiveParagraphs] = useState<number[]>([]);
 
 	// Customization States
-	const [sender, setSender] = useState('あなたの憧れの人');
-	const [recipient, setRecipient] = useState('私の愛する人');
+	const [sender, setSender] = useState('Nao');
+	const [recipient, setRecipient] = useState('My baby >:3');
 	const [paragraphs, setParagraphs] = useState<string[]>(PRESET_PARAGRAPHS);
 	const [isEditing, setIsEditing] = useState(false);
 
@@ -47,6 +47,7 @@ export default function App() {
 	const [noBtnPos, setNoBtnPos] = useState<{ x: number; y: number } | null>(null);
 	const [dodgeCount, setDodgeCount] = useState(0);
 	const noBtnRef = useRef<HTMLButtonElement>(null);
+	const proposalBtnsRef = useRef<HTMLDivElement>(null);
 
 	// Trigger letter fade-in sequence when letter screen shows
 	useEffect(() => {
@@ -81,29 +82,35 @@ export default function App() {
 		const nextDodge = dodgeCount + 1;
 		setDodgeCount(nextDodge);
 
-		// Dynamic bounding coordinates for mobile screens
-		const buttonWidth = noBtnRef.current?.offsetWidth || 120;
-		const buttonHeight = noBtnRef.current?.offsetHeight || 40;
-		const padding = 20;
+		const container = proposalBtnsRef.current;
+		if (!container) return;
 
-		const maxX = window.innerWidth - buttonWidth - padding;
-		const maxY = window.innerHeight - buttonHeight - padding;
+		const containerWidth = container.offsetWidth;
+		const buttonWidth = noBtnRef.current?.offsetWidth || 100;
 
-		const randomX = Math.max(padding, Math.random() * maxX);
-		const randomY = Math.max(padding, Math.random() * maxY);
+		// Constrain horizontal movement within container bounds
+		const randomX = Math.random() * (containerWidth - buttonWidth);
+
+		// Constrain vertical movement within a small safe range (-50px to +50px)
+		// so it never causes scrollbars in the letter body or viewport
+		const randomY = (Math.random() * 100) - 50;
 
 		setNoBtnPos({ x: randomX, y: randomY });
 
-		// Trigger a mini sparkle confetti at the mouse pointer as a visual feedback
-		confetti({
-			particleCount: 5,
-			angle: Math.random() * 360,
-			spread: 50,
-			origin: noBtnPos
-				? { x: noBtnPos.x / window.innerWidth, y: noBtnPos.y / window.innerHeight }
-				: undefined,
-			colors: ['#ff4d6d', '#ff758f', '#f4d068']
-		});
+		// Trigger mini sparkle confetti relative to the button's viewport position
+		const rect = noBtnRef.current?.getBoundingClientRect();
+		if (rect) {
+			confetti({
+				particleCount: 5,
+				angle: Math.random() * 360,
+				spread: 50,
+				origin: {
+					x: (rect.left + rect.width / 2) / window.innerWidth,
+					y: (rect.top + rect.height / 2) / window.innerHeight
+				},
+				colors: ['#ff4d6d', '#ff758f', '#f4d068']
+			});
+		}
 	};
 
 	// Accept Proposal Action
@@ -126,7 +133,6 @@ export default function App() {
 			}
 
 			const particleCount = 50 * (timeLeft / duration);
-			// since particles fall down, animate a bit higher than they started
 			confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
 			confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
 		}, 250);
@@ -289,7 +295,7 @@ export default function App() {
 									{/* PROPOSAL QUESTION BLOCK */}
 									<section className={`love-proposal-container ${activeParagraphs.includes(paragraphs.length) ? 'animate-in' : ''}`}>
 										<h3 className="proposal-title">私のバレンタインになってくれますか？ 💖</h3>
-										<div className="proposal-buttons">
+										<div ref={proposalBtnsRef} className="proposal-buttons">
 											<button className="yes-btn" onClick={handleAcceptProposal}>
 												はい！ 🥰
 											</button>
@@ -341,9 +347,7 @@ export default function App() {
 										<circle cx="80" cy="25" r="1.5" fill="#FFF" opacity="0.7" />
 										<circle cx="75" cy="70" r="2.5" fill="#FFF" opacity="0.5" />
 										<circle cx="30" cy="80" r="2" fill="#FFF" opacity="0.9" />
-										{/* Glowing Crescent Moon */}
 										<path d="M55 25C43.9543 25 35 33.9543 35 45C35 56.0457 43.9543 65 55 65C58.8354 65 62.4068 63.9231 65.4382 62.0618C57.426 61.2721 51 54.4984 51 46C51 37.0398 58.1158 29.8058 66.8621 29.083C63.5599 26.5165 59.458 25 55 25Z" fill="#F4D068" filter="drop-shadow(0 0 6px rgba(244,208,104,0.6))" />
-										{/* Constellation Sparkles */}
 										<path d="M22 65L24 67L22 69L20 67L22 65Z" fill="#FF758F" />
 										<path d="M78 45L79.5 46.5L78 48L76.5 46.5L78 45Z" fill="#FF758F" />
 									</svg>
@@ -357,7 +361,6 @@ export default function App() {
 							<div className="polaroid-image-placeholder">
 								<div className="infinity-loop-art">
 									<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
-										{/* Infinity Path */}
 										<path d="M25 50C25 61.0457 33.9543 70 45 70C50.5 70 54.5 65 58 60L72 40C75.5 35 79.5 30 85 30C96.0457 30 105 38.9543 105 50C105 61.0457 96.0457 70 85 70C79.5 70 75.5 65 72 60L58 40C54.5 35 50.5 30 45 30C33.9543 30 25 38.9543 25 50Z"
 											fill="none"
 											stroke="#FF4D6D"
@@ -366,7 +369,6 @@ export default function App() {
 											filter="drop-shadow(0 0 6px rgba(255,77,109,0.7))"
 											transform="translate(-15, 0)"
 										/>
-										{/* Floating Hearts inside loop */}
 										<path d="M30 48C30 45 32 43 34 43C36 43 37 45 37 45C37 45 38 43 40 43C42 43 44 45 44 48C44 51 37 56 37 56C37 56 30 51 30 48Z" fill="#FFF0F3" />
 										<path d="M60 48C60 45 62 43 64 43C66 43 67 45 67 45C67 45 68 43 70 43C72 43 74 45 74 48C74 51 67 56 67 56C67 56 60 51 60 48Z" fill="#FFF0F3" />
 									</svg>
@@ -380,13 +382,10 @@ export default function App() {
 							<div className="polaroid-image-placeholder">
 								<div className="coffee-heart-art">
 									<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
-										{/* Left Cup */}
 										<path d="M28 50C28 62 38 62 38 62C38 62 48 62 48 50H28Z" fill="#8A7A72" />
 										<path d="M28 50C26 50 22 52 22 56C22 60 26 60 28 60" stroke="#8A7A72" strokeWidth="3" strokeLinecap="round" />
-										{/* Right Cup */}
 										<path d="M52 50C52 62 62 62 62 62C62 62 72 62 72 50H52Z" fill="#FF758F" />
 										<path d="M72 50C74 50 78 52 78 56C78 60 74 60 72 60" stroke="#FF758F" strokeWidth="3" strokeLinecap="round" />
-										{/* Steam meeting as Heart */}
 										<path d="M38 42C38 35 43 32 46 26" stroke="#8A7A72" strokeWidth="2.5" strokeLinecap="round" />
 										<path d="M62 42C62 35 57 32 54 26" stroke="#FF758F" strokeWidth="2.5" strokeLinecap="round" />
 										<path d="M50 25C50 21 46 17 42 17C38 17 38 21 38 21C38 21 38 17 34 17C30 17 26 21 26 25C26 31 38 39 38 39C38 39 50 31 50 25Z"
@@ -405,16 +404,12 @@ export default function App() {
 							<div className="polaroid-image-placeholder">
 								<div className="journey-art">
 									<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
-										{/* Sunset sky with gradient background in journey-art div, let's draw SVG sun */}
 										<circle cx="50" cy="65" r="28" fill="#FF758F" opacity="0.6" />
 										<circle cx="50" cy="65" r="20" fill="#F4D068" />
-										{/* Horizon Road */}
 										<rect x="0" y="65" width="100" height="35" fill="#590d22" />
 										<path d="M50 65L20 100H80L50 65Z" fill="#2e0811" />
 										<line x1="50" y1="65" x2="50" y2="100" stroke="#F4D068" strokeWidth="2" strokeDasharray="4 4" />
-										{/* Heart Clouds */}
 										<path d="M20 40C18 40 16.5 41 16.5 42C16.5 42 15 41 13.5 41C11 41 9 43 9 45.5C9 48.5 16.5 53 16.5 53C16.5 53 24 48.5 24 45.5C24 43 22 41 20 41Z" fill="#FFF" opacity="0.8" />
-										{/* Little Red Car */}
 										<rect x="42" y="76" width="16" height="8" rx="2" fill="#D81B60" />
 										<rect x="44" y="71" width="12" height="6" rx="1.5" fill="#800f2f" />
 										<circle cx="45" cy="84" r="2" fill="#111" />

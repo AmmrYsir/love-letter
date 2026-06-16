@@ -688,7 +688,7 @@ body {
 }
 
 .no-btn.dodging {
-  position: fixed;
+  position: absolute;
   pointer-events: all;
   box-shadow: 0 8px 25px rgba(0,0,0,0.2);
   border-color: var(--primary);
