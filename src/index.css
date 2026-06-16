@@ -764,30 +764,27 @@ body {
   box-shadow: 0 25px 50px rgba(255, 77, 109, 0.25);
 }
 
-.polaroid-image-placeholder {
+.polaroid-image-container {
   width: 100%;
   height: 200px;
-  background: #111;
+  background: #fcfcfc;
   border-radius: 2px;
   margin-bottom: 15px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
-  color: var(--primary);
-  border: 1px solid #f0f0f0;
+  border: 1px solid #eaeaea;
 }
 
-.polaroid-image-placeholder svg {
-  width: 60px;
-  height: 60px;
-  opacity: 0.85;
-  filter: drop-shadow(0 2px 8px rgba(255, 77, 109, 0.3));
+.polaroid-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
 }
 
-.polaroid-card:hover .polaroid-image-placeholder svg {
-  animation: pulse-grow 1.2s infinite;
+.polaroid-card:hover .polaroid-image {
+  transform: scale(1.06);
 }
 
 .polaroid-caption {
@@ -1091,7 +1088,7 @@ body {
     width: 140px;
     padding: 10px 10px 18px 10px;
   }
-  .polaroid-image-placeholder {
+  .polaroid-image-container {
     height: 120px;
   }
   .polaroid-caption {
